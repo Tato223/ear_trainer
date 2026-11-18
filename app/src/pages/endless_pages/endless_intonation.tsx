@@ -64,6 +64,7 @@ export function EndlessIntonationContent() {
     correct: questionsCorrect,
     numQuestions: maxQuestions,
     quizEndpoint: "/intonation/",
+    category: "intonation",
   };
 
   function handleAnswer(selected: PitchModifier): void {

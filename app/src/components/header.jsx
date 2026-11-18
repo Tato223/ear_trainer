@@ -10,9 +10,7 @@ import { useEffect } from "react";
 export default function Header() {
   const { user, isLoading, logout } = useAuth();
 
-  const checkIsLoggedIn = useEffect(() => {
-    console.log("User login status changed:", user);
-  }, [user]);
+  const checkIsLoggedIn = useEffect(() => {}, [user]);
 
   if (isLoading) {
     return null;

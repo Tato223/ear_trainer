@@ -23,75 +23,70 @@ export default function EndlessScalesPage() {
 export function EndlessScalesPageContent() {
   let questionText = "Select an answer choice to identify the Major Scale.";
 
-  const [currentQuestion, setCurrentQuestion] =
-    useState<MajorScaleQuestion>(() =>
-      quizLogic.createMajorScaleQuestion(questionText),
-    );
+  const [currentQuestion, setCurrentQuestion] = useState<MajorScaleQuestion>(
+    () => quizLogic.createMajorScaleQuestion(questionText),
+  );
 
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   // play scale audio
   useEffect(() => {
+    const synth = new tone.Synth().toDestination();
+    const correctScaleNotes: Note[] = currentQuestion.correctAnswer.Notes;
 
-      const synth = new tone.Synth().toDestination();
-      const correctScaleNotes: Note[] = currentQuestion.correctAnswer.Notes;
-  
-      let prevOrderedIndex: number | null = null;
-      const seenBorBb: Note[] = [];
-      const seenNotes: Note[] = [];
-  
-      correctScaleNotes.forEach((note, index) => {
-  
-        let octave = defaultOctave;
-        let currOrderedIndex = orderedNotes.indexOf(note);
-  
-        if (
-          (prevOrderedIndex && currOrderedIndex < prevOrderedIndex) ||
-          (currOrderedIndex < indexOfBb && seenBorBb.length > 0) ||
-          seenNotes.includes(note)
-        ) {
-          octave++;
-          
-        } else {
-          octave = defaultOctave;
-        }
-  
-        prevOrderedIndex = currOrderedIndex;
-  
-        const scheduledTime = tone.now() + index * 0.25;
-  
-        synth.triggerAttackRelease(`${note}${octave}`, noteLength, scheduledTime);
-  
-        if (note === "B" || note === "Bb") {
-          seenBorBb.push(note);
-        }
-  
-        seenNotes.push(note);
-      });
-  
-      return () => {
-        synth.dispose();
-        setIsPlaying(false);
-      };
-    }, [currentQuestion, isPlaying]);
+    let prevOrderedIndex: number | null = null;
+    const seenBorBb: Note[] = [];
+    const seenNotes: Note[] = [];
 
-  const [questionsCorrect, setQuestionsCorrect] =
-    useState<number>(0);
+    correctScaleNotes.forEach((note, index) => {
+      let octave = defaultOctave;
+      let currOrderedIndex = orderedNotes.indexOf(note);
+
+      if (
+        (prevOrderedIndex && currOrderedIndex < prevOrderedIndex) ||
+        (currOrderedIndex < indexOfBb && seenBorBb.length > 0) ||
+        seenNotes.includes(note)
+      ) {
+        octave++;
+      } else {
+        octave = defaultOctave;
+      }
+
+      prevOrderedIndex = currOrderedIndex;
+
+      const scheduledTime = tone.now() + index * 0.25;
+
+      synth.triggerAttackRelease(`${note}${octave}`, noteLength, scheduledTime);
+
+      if (note === "B" || note === "Bb") {
+        seenBorBb.push(note);
+      }
+
+      seenNotes.push(note);
+    });
+
+    return () => {
+      synth.dispose();
+      setIsPlaying(false);
+    };
+  }, [currentQuestion, isPlaying]);
+
+  const [questionsCorrect, setQuestionsCorrect] = useState<number>(0);
 
   const quizData = {
     correct: questionsCorrect,
     quizEndpoint: "/major_scales",
+    category: "scales",
   };
 
   function handleAnswer(selected: Scale): void {
-
-    const isAnswerCorrect: boolean = (selected == currentQuestion.correctAnswer)
+    const isAnswerCorrect: boolean = selected == currentQuestion.correctAnswer;
 
     // end quiz if an answer is correct
     if (!isAnswerCorrect) {
-        navigate("/endless/complete", {replace: true, state: quizData})
-        return;
+      navigate("/endless/complete", { replace: true, state: quizData });
+      return;
     }
 
     // count correct answers
@@ -115,9 +110,7 @@ export function EndlessScalesPageContent() {
   */
 
   function nextQuestion() {
-    setCurrentQuestion(
-      quizLogic.createMajorScaleQuestion(questionText),
-    );
+    setCurrentQuestion(quizLogic.createMajorScaleQuestion(questionText));
   }
 
   function toggleIsPlaying() {

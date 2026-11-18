@@ -1,5 +1,6 @@
 import Header from "../../components/header";
 import Footer from "../../components/footer";
+import { Link } from "react-router";
 
 export default function Home() {
   return (
@@ -24,8 +25,12 @@ export function HomeContent() {
         </p>
 
         <div className="cta-btns">
-          <button className="cta-button">Get Started</button>
-          <button className="secondary-cta-button">Sign in</button>
+          <Link to="auth/signup">
+            <button className="cta-button">Get Started</button>
+          </Link>
+          <Link to="auth/login">
+            <button className="secondary-cta-button">Sign in</button>
+          </Link>
         </div>
       </div>
     </div>

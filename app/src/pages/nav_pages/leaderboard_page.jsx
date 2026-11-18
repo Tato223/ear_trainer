@@ -177,7 +177,7 @@ export function UserLeaderboardCard({ selectedCategory }) {
             : "user-leaderboard-card__stats--empty"
         }
       >
-        {userHighScore ? `${userHighScore} points` : "No high score yet"}
+        {userHighScore ? `${userHighScore} point(s)` : "No high score yet"}
       </div>
     </div>
   );

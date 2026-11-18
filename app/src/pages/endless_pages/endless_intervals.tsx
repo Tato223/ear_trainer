@@ -45,7 +45,6 @@ export function EndlessIntervalsContent() {
 
     // Play each note of the interval. Ensure the second note is always a higher pitch
     intervalNotes.forEach((note, index) => {
-
       let currOrderedIndex = orderedNotes.indexOf(note);
       prevOrderedIndex && currOrderedIndex < prevOrderedIndex ? octave++ : null;
 
@@ -53,7 +52,6 @@ export function EndlessIntervalsContent() {
       synth.triggerAttackRelease(`${note}${octave}`, noteLength, scheduledTime);
 
       prevOrderedIndex = currOrderedIndex;
-      
     });
 
     return () => {
@@ -67,6 +65,7 @@ export function EndlessIntervalsContent() {
   const quizData = {
     correct: questionsCorrect,
     quizEndpoint: "/intervals",
+    category: "intervals",
   };
 
   function handleAnswer(selected: interval): void {

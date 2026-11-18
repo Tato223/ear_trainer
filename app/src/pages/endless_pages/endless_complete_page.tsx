@@ -17,12 +17,12 @@ export default function EndlessCompletePage() {
 export function EndlessQuizCompleteContent() {
   const navigate = useNavigate();
   const location = useLocation();
-  const { token } = useAuth();
+  const { token, user } = useAuth();
 
   const quizData = location.state;
 
   async function postHighscore() {
-    const url = `http://127.0.0.1:8000/highscore/?category=${quizData?.category}`;
+    const url = `http://127.0.0.1:8000/highscores/?category=${quizData?.category}`;
     const response = await fetch(url, {
       method: "POST",
       headers: {
