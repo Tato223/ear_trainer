@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { useAuth } from "../auth_context";
 import { useEffect } from "react";
+import logo from "../../public/branding/svg/tonicity-header-logo.svg";
 
 /*TODO -> 
 - User sidebar with basic options
@@ -19,7 +20,12 @@ export default function Header() {
   return (
     <header>
       <Link to="/">
-        <h2 className="header-title">EarTrainer</h2>
+        <img
+          className="header-logo"
+          src={logo}
+          alt="Tonicity Logo"
+          height="48"
+        />
       </Link>
 
       <nav className="nav-container">

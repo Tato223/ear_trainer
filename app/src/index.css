@@ -104,13 +104,21 @@ header {
   padding: 0% 5% 0% 1%;
 }
 
-.header-title {
+/* .header-title {
   padding: 2% 25% 2% 10%;
   font-size: 2.5em;
   font-weight: bolder;
 
   font-family: 'Fraunces', serif;
   color: var(--accent-color);
+} */
+
+.header-logo {
+  padding: 0% 2% 0% 2%;
+  max-height: 100%;
+  height: 100%;
+  width: 80%;
+  min-width: 240px;
 }
 
 .nav-links {
@@ -182,11 +190,6 @@ a {
 
   display: flex;
   flex-direction: column;
-
-  /* background-image:
-    radial-gradient(ellipse 900px 500px at 78% 15%, rgba(200, 155, 92, 0.08), transparent 60%),
-    radial-gradient(ellipse 700px 500px at 10% 85%, rgba(108, 136, 168, 0.06), transparent 60%); */
-
 }
 
 hr {
