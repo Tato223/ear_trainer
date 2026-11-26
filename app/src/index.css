@@ -83,7 +83,7 @@ header {
   flex-direction: row;
   min-height: 75px;
   max-height: 15dvh;
-  width: 100%;
+  width: 100dvw;
 
   align-items: center;
 
@@ -118,13 +118,12 @@ header {
   max-height: 100%;
   height: 100%;
   width: 80%;
-  min-width: 240px;
 }
 
 .nav-links {
   display: flex;
   flex-direction: row;
-  gap: 7%;
+  gap: clamp(7%, 7%, 10px);
   padding-right: 2%;
   justify-content: right;
   align-items: center;
@@ -186,7 +185,7 @@ a {
   background-color: var(--background-color);
   min-height: fit-content;
   height: 100%;
-  width: 100%;
+  width: 100dvw;
 
   display: flex;
   flex-direction: column;
