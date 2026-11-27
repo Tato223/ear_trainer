@@ -1,7 +1,7 @@
 import Header from "../../components/header";
 import Footer from "../../components/footer";
 import { use, useEffect, useState } from "react";
-import { data } from "react-router";
+import { data, Link } from "react-router";
 import { useAuth } from "../../auth_context";
 import { useNavigate } from "react-router";
 
@@ -29,6 +29,7 @@ export function LeaderboardContent() {
   const [selectedCategory, setSelectedCategory] = useState(
     CATEGORIES.pitch_recognition.url,
   );
+  const { user } = useAuth();
 
   async function fetchHighscoresFromDB() {
     const url = `http://127.0.0.1:8000/highscores/?category=${selectedCategory}`;
@@ -65,7 +66,11 @@ export function LeaderboardContent() {
     <div className="content-container">
       <h2 className="leaderboard-heading">Endless Mode Leaderboard</h2>
       <div className="leaderboard-container">
-        <UserLeaderboardCard selectedCategory={selectedCategory} />
+        {user ? (
+          <UserLeaderboardCard selectedCategory={selectedCategory} />
+        ) : (
+          <UserLeaderboardLoginPrompt />
+        )}
 
         <LeaderboardCategoryPicker
           selectedCategory={selectedCategory}
@@ -179,6 +184,19 @@ export function UserLeaderboardCard({ selectedCategory }) {
       >
         {userHighScore ? `${userHighScore} point(s)` : "No high score yet"}
       </div>
+    </div>
+  );
+}
+
+export function UserLeaderboardLoginPrompt() {
+  return (
+    <div className="user-leaderboard-card__login-prompt">
+      <h2 className="user-leaderboard-card__username">
+        Log in to view your scores!
+      </h2>
+      <Link to="/auth/login">
+        <button className="signup-button">Log In</button>
+      </Link>
     </div>
   );
 }
