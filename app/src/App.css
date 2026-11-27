@@ -313,7 +313,7 @@ h2 {
 /* ENDLESS MODE */
 
 .endless-content {
-  min-width: 100dvw;
+  min-width: 70%;
   padding: 5% 0% 5% 0%;
   display: flex;
   flex-direction: column;
@@ -321,24 +321,27 @@ h2 {
 
 .endless-container {
   align-self: center;
+  align-items: center;
 
   padding: 2.5% 0% 2.5% 0%;
 
-  min-height: 70dvh;
-  max-height: 600px;
+  min-height: fit-content;
+  row-gap: 20px;
 
-  width: 60dvw;
-  min-width: 700px;
+  width: 100%;
+  max-width: 100%;
 
   margin: 0% 2.5% 0% 2.5%;
 
   display: grid;
-  grid-template-columns: 50% 50%;
-  grid-template-rows: 50% 50%;
-  column-gap: 60px;
-  row-gap: clamp(.5%, 1%, 1%);
+  grid-template-columns: repeat(2, 1fr);
 
   justify-items: center;
+
+  @media (max-width: 630px) {
+    grid-template-columns: repeat(1, 1fr);
+    row-gap: 20px;
+  }
 }
 
 .endless-card {
@@ -350,16 +353,22 @@ h2 {
   background-color: var(--card-color);
 
   height: 150px;
-  width: 350px;
+  width: 80%;
 
-  min-width: 300px;
+  min-width: 250px;
 
   border-radius: 24px;
+
+  @media (max-width: 630px) {
+    width: 80%;
+    min-width: 80%;
+  }
 }
 
 .endless-card__name {
-  padding: 5% 5% 2.5% 5%;
+  padding: 2.5% 5% 2.5% 5%;
   text-decoration: underline;
+  text-align: center;
 }
 
 .endless-card__text {

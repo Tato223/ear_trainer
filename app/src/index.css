@@ -203,6 +203,7 @@ hr {
 footer {
 
   width: 100%;
+  max-width: 100dvw;
   height: 20dvh;
 
   background-color: var(--header-color);
@@ -218,8 +219,10 @@ footer {
 
   display: flex;
   flex-direction: row;
-  gap: 7.5%;
+  gap: clamp(7%, 7%, 1px);
   justify-content: center;
+
+  overflow-x: hidden;
 }
 
 .copyright {
