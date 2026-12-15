@@ -8,24 +8,24 @@ export default function Header() {
 
   const checkIsLoggedIn = useEffect(() => {}, [user]);
 
-  if (isLoading) {
-    return null;
-  }
-
   useEffect(() => {
     const mediaQuery = window.matchMedia("(max-width: 768px)");
     const navLinks = document.querySelector(".nav-links");
     if (mediaQuery.matches) {
       navLinks.classList.add("hidden");
     }
-  }, []);
+  }, [window.innerWidth]);
+
+  if (isLoading) {
+    return null;
+  }
 
   return (
     <header>
       <Link to="/">
         <img
           className="header-logo"
-          src={logo}
+          src="../../public/branding/svg/tonicity-header-logo.svg"
           alt="Tonicity Logo"
           height="48"
         />
@@ -74,12 +74,12 @@ function hideHamburgerMenu() {
   navLinks.classList.add("hidden");
 }
 
-// window.matchMedia("(max-width: 1024px)").addEventListener("change", (e) => {
-//   const navLinks = document.querySelector(".nav-links");
-//   if (navLinks.classList.contains("hidden")) {
-//     navLinks.classList.remove("hidden");
-//   }
-// });
+window.matchMedia("(max-width: 769px)").addEventListener("change", (e) => {
+  const navLinks = document.querySelector(".nav-links");
+  if (navLinks.classList.contains("hidden")) {
+    navLinks.classList.remove("hidden");
+  }
+});
 
 window.matchMedia("(max-width: 768px)").addEventListener("change", (e) => {
   const navLinks = document.querySelector(".nav-links");
