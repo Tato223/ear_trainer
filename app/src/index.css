@@ -29,6 +29,7 @@
 
 html {
   overflow-y: scroll;
+  scrollbar-width: none;
 }
 
 * {
@@ -295,7 +296,8 @@ a {
   background-color: var(--background-color);
   min-height: fit-content;
   height: 100%;
-  width: 100dvw;
+  width: 100%;
+  max-width: 100dvw;
 
   display: flex;
   flex-direction: column;
